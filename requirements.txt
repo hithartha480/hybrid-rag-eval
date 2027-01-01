@@ -1,0 +1,12 @@
+rank-bm25==0.2.2
+faiss-cpu==1.9.0.post1
+sentence-transformers==3.3.1
+pypdf==5.1.0
+langgraph==0.2.60
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+httpx==0.28.1
+google-genai==0.8.0
+numpy>=1.26.4,<2.2
+pytest==8.3.4

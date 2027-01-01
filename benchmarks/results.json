@@ -1,0 +1,73 @@
+{
+  "question_count": 40,
+  "chunk_count": 25,
+  "top_k": 5,
+  "backends": {
+    "embed": "bge",
+    "bm25": "rank_bm25",
+    "rerank": "bge_reranker",
+    "index": "faiss_ip"
+  },
+  "results": {
+    "dense": {
+      "recall_at_5": 0.9875,
+      "mrr_at_5": 0.9675,
+      "keyword_hit_rate": 0.9625,
+      "faithfulness": 1.0,
+      "avg_retries": 0.0,
+      "p50_latency_ms": 15.14,
+      "p95_latency_ms": 18.59,
+      "category_recall": {
+        "exact_term": 1.0,
+        "multi_hop": 0.75,
+        "numeric": 1.0,
+        "semantic": 1.0
+      }
+    },
+    "bm25": {
+      "recall_at_5": 0.9875,
+      "mrr_at_5": 0.9833,
+      "keyword_hit_rate": 0.9792,
+      "faithfulness": 1.0,
+      "avg_retries": 0.0,
+      "p50_latency_ms": 1.97,
+      "p95_latency_ms": 2.13,
+      "category_recall": {
+        "exact_term": 1.0,
+        "multi_hop": 0.75,
+        "numeric": 1.0,
+        "semantic": 1.0
+      }
+    },
+    "hybrid": {
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "keyword_hit_rate": 0.9792,
+      "faithfulness": 1.0,
+      "avg_retries": 0.0,
+      "p50_latency_ms": 14.97,
+      "p95_latency_ms": 16.76,
+      "category_recall": {
+        "exact_term": 1.0,
+        "multi_hop": 1.0,
+        "numeric": 1.0,
+        "semantic": 1.0
+      }
+    },
+    "hybrid_rerank": {
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9708,
+      "keyword_hit_rate": 0.9917,
+      "faithfulness": 1.0,
+      "avg_retries": 0.0,
+      "p50_latency_ms": 3001.52,
+      "p95_latency_ms": 3424.71,
+      "category_recall": {
+        "exact_term": 1.0,
+        "multi_hop": 1.0,
+        "numeric": 1.0,
+        "semantic": 1.0
+      }
+    }
+  }
+}

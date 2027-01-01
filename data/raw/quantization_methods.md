@@ -1,0 +1,11 @@
+# Neural Network Quantization Methods
+
+Quantization reduces the memory footprint and memory-bandwidth demand of large language models by storing weights or activations in lower bit-widths such as INT8 or INT4 instead of FP16 or BF16. Because autoregressive LLM decode is memory-bandwidth-bound at small batch sizes, halving weight bytes can nearly double maximum theoretical token throughput.
+
+Symmetric per-channel quantization maps floating-point weights w in a group or output channel to signed integers using a single scale factor s = max(|w|) / q_max, where q_max is 7 for signed INT4 or 127 for signed INT8. Asymmetric quantization adds a zero-point offset z to cover skewed distributions that are not centered at zero. Group-wise quantization partitions each weight row into small groups (commonly 64 or 128 elements) with one FP16 scale per group, sharply lowering quantization error compared to per-tensor scaling.
+
+In nibble-packed INT4 storage, two 4-bit quantized weights are packed into a single uint8 byte: one in the low nibble (bits 0-3) and one in the high nibble (bits 4-7). During inference, a fused dequantize-GEMV kernel unpacks each byte in GPU registers, rescales with the group scale, and accumulates into FP32 before writing the FP16 output. Fusing dequantization with matrix-vector multiplication avoids writing a full materialized FP16 weight matrix back to global GPU memory (HBM).
+
+Post-training quantization (PTQ) requires no full retraining loop. Weight-only methods like GPTQ use approximate second-order Hessian information from a small calibration set to quantize columns sequentially while compensating remaining unquantized columns for rounding error. Activation-aware Weight Quantization (AWQ) observes that a small fraction (about 0.1% to 1%) of salient weight channels carry disproportionately large activations and protects them by scaling channels before rounding.
+
+Standard metrics for checking quantization quality include WikiText-2 perplexity (PPL), maximum absolute logit difference against an FP16 reference, and downstream task accuracy. While INT4 typically cuts peak model weight VRAM by roughly 3.5x to 4.0x relative to FP16, aggressive quantization can degrade reasoning on multi-step arithmetic and long-context needle-in-a-haystack retrieval.

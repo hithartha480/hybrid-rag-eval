@@ -1,0 +1,509 @@
+[
+  {
+    "id": "q01",
+    "category": "exact_term",
+    "question": "What does PagedAttention split each sequence's KV cache into?",
+    "expected_sources": [
+      "paged_attention.md"
+    ],
+    "expected_keywords": [
+      "fixed-size",
+      "logical blocks",
+      "16",
+      "32"
+    ]
+  },
+  {
+    "id": "q02",
+    "category": "numeric",
+    "question": "How much KV-cache memory is commonly wasted by contiguous pre-allocation in conventional serving systems?",
+    "expected_sources": [
+      "paged_attention.md"
+    ],
+    "expected_keywords": [
+      "60%",
+      "80%"
+    ]
+  },
+  {
+    "id": "q03",
+    "category": "semantic",
+    "question": "How does copy-on-write help multiple requests that start with the same system prompt?",
+    "expected_sources": [
+      "paged_attention.md"
+    ],
+    "expected_keywords": [
+      "physical blocks",
+      "reference count",
+      "copied",
+      "diverges"
+    ]
+  },
+  {
+    "id": "q04",
+    "category": "semantic",
+    "question": "When is recomputation preferred over swapping KV blocks to CPU during preemption?",
+    "expected_sources": [
+      "paged_attention.md"
+    ],
+    "expected_keywords": [
+      "short",
+      "decode-heavy",
+      "pcie"
+    ]
+  },
+  {
+    "id": "q05",
+    "category": "exact_term",
+    "question": "Why should serving engines track TTFT and TPOT separately?",
+    "expected_sources": [
+      "paged_attention.md"
+    ],
+    "expected_keywords": [
+      "prefill",
+      "compute-bound",
+      "decode",
+      "memory-bandwidth-bound"
+    ]
+  },
+  {
+    "id": "q06",
+    "category": "exact_term",
+    "question": "What are the typical values for BM25 hyperparameters k1 and b?",
+    "expected_sources": [
+      "hybrid_retrieval.md"
+    ],
+    "expected_keywords": [
+      "1.2",
+      "2.0",
+      "0.75"
+    ]
+  },
+  {
+    "id": "q07",
+    "category": "numeric",
+    "question": "What smoothing constant k is commonly used in Reciprocal Rank Fusion?",
+    "expected_sources": [
+      "hybrid_retrieval.md"
+    ],
+    "expected_keywords": [
+      "60"
+    ]
+  },
+  {
+    "id": "q08",
+    "category": "semantic",
+    "question": "What failure modes of dense embeddings does BM25 lexical search fix?",
+    "expected_sources": [
+      "hybrid_retrieval.md"
+    ],
+    "expected_keywords": [
+      "identifiers",
+      "error codes",
+      "function names",
+      "acronyms"
+    ]
+  },
+  {
+    "id": "q09",
+    "category": "exact_term",
+    "question": "How does a cross-encoder reranker like BAAI/bge-reranker-base differ from a bi-encoder?",
+    "expected_sources": [
+      "hybrid_retrieval.md"
+    ],
+    "expected_keywords": [
+      "concatenates",
+      "self-attention",
+      "jointly"
+    ]
+  },
+  {
+    "id": "q10",
+    "category": "numeric",
+    "question": "What retry budget is recommended for self-correcting RAG loops to bound tail latency?",
+    "expected_sources": [
+      "hybrid_retrieval.md"
+    ],
+    "expected_keywords": [
+      "2 retries"
+    ]
+  },
+  {
+    "id": "q11",
+    "category": "exact_term",
+    "question": "What is q_max for signed INT4 and signed INT8 symmetric quantization?",
+    "expected_sources": [
+      "quantization_methods.md"
+    ],
+    "expected_keywords": [
+      "7",
+      "127"
+    ]
+  },
+  {
+    "id": "q12",
+    "category": "semantic",
+    "question": "How does nibble-packed INT4 store two weights inside one byte?",
+    "expected_sources": [
+      "quantization_methods.md"
+    ],
+    "expected_keywords": [
+      "uint8",
+      "low nibble",
+      "high nibble"
+    ]
+  },
+  {
+    "id": "q13",
+    "category": "semantic",
+    "question": "Why does fusing dequantization with GEMV speed up LLM decode?",
+    "expected_sources": [
+      "quantization_methods.md"
+    ],
+    "expected_keywords": [
+      "registers",
+      "hbm",
+      "fp16"
+    ]
+  },
+  {
+    "id": "q14",
+    "category": "exact_term",
+    "question": "How does AWQ decide which weight channels to protect during quantization?",
+    "expected_sources": [
+      "quantization_methods.md"
+    ],
+    "expected_keywords": [
+      "0.1%",
+      "1%",
+      "salient",
+      "activations"
+    ]
+  },
+  {
+    "id": "q15",
+    "category": "numeric",
+    "question": "How much peak model weight VRAM does INT4 typically save compared to FP16?",
+    "expected_sources": [
+      "quantization_methods.md"
+    ],
+    "expected_keywords": [
+      "3.5x",
+      "4.0x"
+    ]
+  },
+  {
+    "id": "q16",
+    "category": "semantic",
+    "question": "How does RMSNorm reduce computation compared to standard LayerNorm?",
+    "expected_sources": [
+      "transformer_architecture.md"
+    ],
+    "expected_keywords": [
+      "mean-centering",
+      "root-mean-square",
+      "gamma"
+    ]
+  },
+  {
+    "id": "q17",
+    "category": "exact_term",
+    "question": "What property gives Rotary Position Embeddings (RoPE) strong length extrapolation?",
+    "expected_sources": [
+      "transformer_architecture.md"
+    ],
+    "expected_keywords": [
+      "relative offset",
+      "rotates",
+      "dot product"
+    ]
+  },
+  {
+    "id": "q18",
+    "category": "numeric",
+    "question": "How much smaller is the KV cache for a model with 14 query heads and 2 KV heads using GQA?",
+    "expected_sources": [
+      "transformer_architecture.md"
+    ],
+    "expected_keywords": [
+      "7x"
+    ]
+  },
+  {
+    "id": "q19",
+    "category": "exact_term",
+    "question": "What is Multi-Query Attention (MQA) in relation to GQA?",
+    "expected_sources": [
+      "transformer_architecture.md"
+    ],
+    "expected_keywords": [
+      "single kv head",
+      "all query heads"
+    ]
+  },
+  {
+    "id": "q20",
+    "category": "exact_term",
+    "question": "What three projections does a SwiGLU feed-forward network use?",
+    "expected_sources": [
+      "transformer_architecture.md"
+    ],
+    "expected_keywords": [
+      "gate",
+      "up",
+      "down",
+      "silu"
+    ]
+  },
+  {
+    "id": "q21",
+    "category": "exact_term",
+    "question": "How does FedAvg weight each client's update during server aggregation?",
+    "expected_sources": [
+      "federated_learning.md"
+    ],
+    "expected_keywords": [
+      "proportionally",
+      "sample count"
+    ]
+  },
+  {
+    "id": "q22",
+    "category": "numeric",
+    "question": "What Dirichlet alpha values represent extreme non-IID skew versus near-IID splits?",
+    "expected_sources": [
+      "federated_learning.md"
+    ],
+    "expected_keywords": [
+      "0.1",
+      "10.0"
+    ]
+  },
+  {
+    "id": "q23",
+    "category": "exact_term",
+    "question": "What proximal regularization term does FedProx add to combat client drift?",
+    "expected_sources": [
+      "federated_learning.md"
+    ],
+    "expected_keywords": [
+      "mu",
+      "w_global"
+    ]
+  },
+  {
+    "id": "q24",
+    "category": "semantic",
+    "question": "What two operations does DP-SGD perform on per-sample gradients in Opacus?",
+    "expected_sources": [
+      "federated_learning.md"
+    ],
+    "expected_keywords": [
+      "clipping",
+      "gaussian noise"
+    ]
+  },
+  {
+    "id": "q25",
+    "category": "exact_term",
+    "question": "Which privacy accounting method tracks the epsilon and delta budget in DP-SGD?",
+    "expected_sources": [
+      "federated_learning.md"
+    ],
+    "expected_keywords": [
+      "renyi",
+      "epsilon",
+      "delta"
+    ]
+  },
+  {
+    "id": "q26",
+    "category": "exact_term",
+    "question": "What are the three core primitives provided by MLflow?",
+    "expected_sources": [
+      "mlops_drift_monitoring.md"
+    ],
+    "expected_keywords": [
+      "tracking",
+      "model registry",
+      "models"
+    ]
+  },
+  {
+    "id": "q27",
+    "category": "semantic",
+    "question": "What is the difference between covariate shift and concept drift?",
+    "expected_sources": [
+      "mlops_drift_monitoring.md"
+    ],
+    "expected_keywords": [
+      "p(x)",
+      "p(y|x)"
+    ]
+  },
+  {
+    "id": "q28",
+    "category": "numeric",
+    "question": "Which Population Stability Index (PSI) threshold signals significant drift requiring investigation?",
+    "expected_sources": [
+      "mlops_drift_monitoring.md"
+    ],
+    "expected_keywords": [
+      "0.25",
+      "0.10"
+    ]
+  },
+  {
+    "id": "q29",
+    "category": "exact_term",
+    "question": "Which statistical test compares empirical cumulative distribution functions for numerical drift?",
+    "expected_sources": [
+      "mlops_drift_monitoring.md"
+    ],
+    "expected_keywords": [
+      "kolmogorov-smirnov",
+      "ks"
+    ]
+  },
+  {
+    "id": "q30",
+    "category": "semantic",
+    "question": "How do automated retraining pipelines prevent alert fatigue?",
+    "expected_sources": [
+      "mlops_drift_monitoring.md"
+    ],
+    "expected_keywords": [
+      "minimum sample",
+      "consecutive",
+      "window"
+    ]
+  },
+  {
+    "id": "q31",
+    "category": "semantic",
+    "question": "How does DDP overlap gradient synchronization with backward computation?",
+    "expected_sources": [
+      "distributed_training.md"
+    ],
+    "expected_keywords": [
+      "all-reduce",
+      "gradient buckets"
+    ]
+  },
+  {
+    "id": "q32",
+    "category": "exact_term",
+    "question": "What is the difference between ZeRO-1, ZeRO-2, and ZeRO-3 memory sharding?",
+    "expected_sources": [
+      "distributed_training.md"
+    ],
+    "expected_keywords": [
+      "optimizer states",
+      "gradient",
+      "parameters"
+    ]
+  },
+  {
+    "id": "q33",
+    "category": "semantic",
+    "question": "Why is Tensor Parallelism usually kept inside a single multi-GPU node?",
+    "expected_sources": [
+      "distributed_training.md"
+    ],
+    "expected_keywords": [
+      "nvlink",
+      "ethernet",
+      "synchronizes"
+    ]
+  },
+  {
+    "id": "q34",
+    "category": "exact_term",
+    "question": "Which pipeline schedule reduces the pipeline bubble by interleaving micro-batches?",
+    "expected_sources": [
+      "distributed_training.md"
+    ],
+    "expected_keywords": [
+      "1f1b",
+      "micro-batches"
+    ]
+  },
+  {
+    "id": "q35",
+    "category": "semantic",
+    "question": "Why does BF16 mixed-precision training not require dynamic loss scaling?",
+    "expected_sources": [
+      "distributed_training.md"
+    ],
+    "expected_keywords": [
+      "8-bit exponent",
+      "fp32"
+    ]
+  },
+  {
+    "id": "q36",
+    "category": "semantic",
+    "question": "Why use multi-stage Dockerfiles for ML inference services?",
+    "expected_sources": [
+      "kubernetes_ml_serving.md"
+    ],
+    "expected_keywords": [
+      "slim",
+      "image sizes",
+      "attack surface",
+      "cold-start"
+    ]
+  },
+  {
+    "id": "q37",
+    "category": "exact_term",
+    "question": "How do readinessProbe and livenessProbe differ on Kubernetes ML pods?",
+    "expected_sources": [
+      "kubernetes_ml_serving.md"
+    ],
+    "expected_keywords": [
+      "traffic",
+      "deadlocked",
+      "loading"
+    ]
+  },
+  {
+    "id": "q38",
+    "category": "numeric",
+    "question": "How long can typical model-load times last when configuring HPA stabilization?",
+    "expected_sources": [
+      "kubernetes_ml_serving.md"
+    ],
+    "expected_keywords": [
+      "10",
+      "60 seconds"
+    ]
+  },
+  {
+    "id": "q39",
+    "category": "multi_hop",
+    "question": "Which two techniques combine to serve large LLMs across low memory GPUs while maximizing batching efficiency?",
+    "expected_sources": [
+      "paged_attention.md",
+      "quantization_methods.md"
+    ],
+    "expected_keywords": [
+      "pagedattention",
+      "int4"
+    ]
+  },
+  {
+    "id": "q40",
+    "category": "multi_hop",
+    "question": "How do hybrid retrieval and ML CI pipelines together improve RAG reliability before deployment?",
+    "expected_sources": [
+      "hybrid_retrieval.md",
+      "kubernetes_ml_serving.md"
+    ],
+    "expected_keywords": [
+      "rrf",
+      "unit tests",
+      "deterministic"
+    ]
+  }
+]

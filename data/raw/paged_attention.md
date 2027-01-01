@@ -1,0 +1,11 @@
+# PagedAttention and LLM Serving Systems
+
+PagedAttention applies operating-system virtual memory paging to the key-value (KV) cache of autoregressive transformer models. In conventional serving systems, each request reserves a contiguous block of GPU memory sized for the maximum possible sequence length. Because most requests finish far earlier than the maximum length, contiguous pre-allocation causes severe internal and external fragmentation, often wasting 60% to 80% of KV-cache memory.
+
+PagedAttention splits each sequence's KV cache into fixed-size logical blocks, typically holding 16 or 32 tokens per block. A per-sequence block table maps logical block indices to non-contiguous physical block indices in a pre-allocated GPU memory pool. When a sequence generates a new token and fills its current tail block, the scheduler allocates any free physical block without copying existing tokens.
+
+This indirection enables copy-on-write prefix sharing. Multiple requests that share an identical system prompt or few-shot prefix point their initial logical blocks to the same physical blocks with a reference count greater than one. A physical block is copied only when a sequence diverges and writes a new token into a partially shared block, reducing memory footprint and eliminating redundant prefill computation.
+
+Iteration-level continuous batching pairs naturally with PagedAttention. Rather than waiting for the slowest request in a static batch to emit an end-of-sequence token, the scheduler operates at every decode step. Finished sequences immediately release their physical blocks back to the free pool, and waiting requests enter the running batch as soon as enough blocks are available. When GPU memory runs out mid-generation, the scheduler preempts the lowest-priority running sequence either by swapping its blocks to host CPU memory or by recomputing its KV cache later.
+
+Preemption policy selection depends on compute-to-bandwidth ratios. For long prompts with high prefill cost, swapping to CPU over PCIe can beat recomputation if host bandwidth is unsaturated. For short decode-heavy sequences, recomputation avoids PCIe transfer overhead and often finishes faster. Serving engines also track time-to-first-token (TTFT) and time-per-output-token (TPOT) separately because prefill is compute-bound while decode is memory-bandwidth-bound.

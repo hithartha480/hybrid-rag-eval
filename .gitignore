@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+ui/node_modules/
+ui/dist/
+data/processed/*.npy
+data/processed/*.index
+data/processed/*.jsonl
+data/processed/index_meta.json
